@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signup, googleSignIn } from "../../services/Auth/auth";
-import { saveToken } from "../../lib/auth";
-import { AuthShell, Field, ErrorAlert, PrimaryButton, OrDivider, GoogleButton } from "../../components/AuthForm.jsx";
+import { signup, googleSignIn } from "../../../services/Auth/auth";
+import { saveToken } from "../../../lib/auth";
+import { AuthShell, Field, ErrorAlert, PrimaryButton, OrDivider, GoogleButton } from "../../../components/AuthForm.jsx";
 
 export default function SignUp() {
     const [name, setName] = useState("");
@@ -23,7 +23,7 @@ export default function SignUp() {
         try {
             const data = await signup({ name, email, password });
             saveToken(data.token);
-            router.push("/");
+            router.push("/chat");
         } catch (err) {
             setError(err.response ? (err.response.data?.message || "Registration failed. Try again.") : "Could not reach the server. It may be waking up - try again in a moment.");
         } finally {

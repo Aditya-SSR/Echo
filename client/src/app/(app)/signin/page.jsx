@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signin, googleSignIn } from "../../services/Auth/auth";
-import { saveToken } from "../../lib/auth";
-import { AuthShell, Field, ErrorAlert, PrimaryButton, OrDivider, GoogleButton } from "../../components/AuthForm.jsx";
+import { signin, googleSignIn } from "../../../services/Auth/auth";
+import { saveToken } from "../../../lib/auth";
+import { AuthShell, Field, ErrorAlert, PrimaryButton, OrDivider, GoogleButton } from "../../../components/AuthForm.jsx";
 
 export default function SignIn() {
     const [email, setEmail] = useState("");
@@ -22,7 +22,7 @@ export default function SignIn() {
         try {
             const data = await signin({ email, password });
             saveToken(data.token);
-            router.push("/");
+            router.push("/chat");
         } catch (err) {
             setError(err.response ? (err.response.data?.message || "Invalid credentials") : "Could not reach the server. It may be waking up - try again in a moment.");
         } finally {

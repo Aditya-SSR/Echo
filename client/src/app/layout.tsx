@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Navbar from "../components/Navbar.jsx";
 import { Inter } from "next/font/google";
 
 const inter = Inter({
@@ -27,7 +26,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="min-h-dvh">
-        <Navbar />
         {children}
       </body>
     </html>

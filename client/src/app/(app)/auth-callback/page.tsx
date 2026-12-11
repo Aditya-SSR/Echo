@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { exchangeGoogleCode } from "../../services/Auth/auth.js";
-import { saveToken } from "../../lib/auth.js";
+import { exchangeGoogleCode } from "../../../services/Auth/auth.js";
+import { saveToken } from "../../../lib/auth.js";
 
 function Status({ text }: { text: string }) {
     return (
@@ -38,7 +38,7 @@ function TokenHandler() {
             .then((data: { token?: string }) => {
                 if (!data?.token) throw new Error("No token returned");
                 saveToken(data.token);
-                window.location.replace("/");
+                window.location.replace("/chat");
             })
             .catch(() => router.push("/signin"));
     }, [searchParams, router]);
